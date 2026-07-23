@@ -1,13 +1,48 @@
 services:
   vira:
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ../..
+      dockerfile: infra/vps/Dockerfile
     container_name: vira
     restart: unless-stopped
+    depends_on:
+      vira-transcription:
+        condition: service_healthy
     networks:
       - vps_public
+      - vira_internal
+
+  vira-transcription:
+    build:
+      context: ../..
+      dockerfile: infra/vps/Dockerfile.api
+    container_name: vira-transcription
+    restart: unless-stopped
+    environment:
+      VIRA_WHISPER_MODEL: small
+      HF_HOME: /models
+    mem_limit: 3g
+    cpus: 2
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    volumes:
+      - vira_models:/models
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    networks:
+      - vira_internal
+      - vira_egress
+
+volumes:
+  vira_models:
 
 networks:
   vps_public:
     external: true
+  vira_internal:
+    internal: true
+  vira_egress:

@@ -60,3 +60,9 @@ Presets só entram como “suportados” depois de testes com exports reais e do
 - Oferecer um relatório de conversão junto ao download quando houver perdas.
 - Para conversão de volta, usar um mapa de estrutura salvo pelo usuário quando disponível.
 
+
+## Conversões de mídia validadas
+
+| Origem | Destino | Nível | Regra |
+| --- | --- | --- | --- |
+| Vídeo público do YouTube | Texto / transcrição | servidor | Priorizar legendas; sem legenda utilizável, extrair áudio temporário e reconhecer fala. Limite piloto de 30 minutos. |

@@ -7,6 +7,9 @@
   --orange: #e85d2a;
   --line: #bbb7aa;
   --muted: #65665f;
+  --paper-subtle: #f2efe7;
+  --success-subtle: #e8efe8;
+  --line-soft: #d9d5c9;
   --sans: "Work Sans", sans-serif;
   --mono: "Cascadia Mono", monospace;
 }
@@ -173,7 +176,7 @@ footer {
 }
 
 .drop-zone.is-dragging {
-  background: #e8efe8;
+  background: var(--success-subtle);
   box-shadow: inset 0 0 0 4px var(--green);
 }
 
@@ -295,7 +298,7 @@ td {
   padding: 12px 14px;
   overflow: hidden;
   border-right: 1px solid #d9d5c9;
-  border-bottom: 1px solid #d9d5c9;
+  border-bottom: 1px solid var(--line-soft);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -310,7 +313,7 @@ th {
 }
 
 tbody tr:nth-child(even) {
-  background: #f2efe7;
+  background: var(--paper-subtle);
 }
 
 .preview-note {
@@ -544,7 +547,7 @@ footer {
 
 .structured-workbench > div + div {
   border-left: 1px solid var(--ink);
-  background: #f2efe7;
+  background: var(--paper-subtle);
 }
 
 .structured-workbench textarea {
@@ -641,7 +644,7 @@ footer {
   gap: 14px;
   padding: 20px 28px;
   border-bottom: 1px solid var(--ink);
-  background: #f2efe7;
+  background: var(--paper-subtle);
 }
 
 .conversion-selectors > span {
@@ -683,7 +686,7 @@ footer {
 
 .unified-output {
   border-left: 1px solid var(--ink);
-  background: #f2efe7;
+  background: var(--paper-subtle);
 }
 
 .input-heading {
@@ -1017,4 +1020,62 @@ footer a {
   font: inherit;
   text-decoration-color: var(--line);
   text-underline-offset: 4px;
+}
+.transcription-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+}
+
+.transcription-input,
+.transcription-output { min-width: 0; padding: 28px; }
+.transcription-output { border-left: 1px solid var(--ink); background: var(--paper-subtle); }
+
+.field-label,
+.transcript-search {
+  display: grid;
+  gap: 7px;
+  margin-top: 18px;
+  color: var(--green-dark);
+  font: 700 11px/1.2 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.field-label input,
+.field-label select,
+.transcript-search input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper-bright);
+  font: 500 1rem/1.3 var(--sans);
+  text-transform: none;
+}
+
+.server-notice { margin: 20px 0 12px; padding: 14px 16px; color: var(--green-dark); border: 1px solid var(--green); background: var(--success-subtle); }
+.server-notice strong { font: 700 12px/1.3 var(--mono); text-transform: uppercase; }
+.server-notice p,
+.usage-note,
+.empty-result { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.usage-note { margin: 0 0 20px; }
+.primary-button:disabled { cursor: not-allowed; opacity: 0.55; transform: none; box-shadow: 4px 4px 0 var(--green-dark); }
+.progress-status { display: flex; align-items: center; gap: 10px; margin-top: 20px; color: var(--green-dark); font: 600 12px/1.4 var(--mono); }
+.progress-status span { width: 10px; height: 10px; border: 2px solid var(--green); animation: transcription-pulse 1s steps(2, end) infinite; }
+@keyframes transcription-pulse { 50% { background: var(--green); } }
+.transcript-meta { display: grid; gap: 5px; margin-top: 18px; }
+.transcript-meta strong { font-size: 1.25rem; }
+.transcript-meta span { color: var(--muted); font-size: 0.88rem; }
+.transcript-segments { max-height: 330px; margin: 16px 0; overflow: auto; border: 1px solid var(--line); background: var(--paper-bright); }
+.transcript-segment { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 12px; border-bottom: 1px solid var(--line-soft); }
+.transcript-segment a { display: flex; align-items: center; min-height: 44px; color: var(--green); font: 700 12px/1.5 var(--mono); }
+.transcript-segment p { margin: 0; line-height: 1.5; }
+.transcript-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 720px) {
+  .transcription-workbench { grid-template-columns: 1fr; }
+  .transcription-output { border-top: 1px solid var(--ink); border-left: 0; }
+  .transcript-actions > button { flex: 1 1 140px; }
 }

@@ -20,3 +20,5 @@
 - Stack de implementação e hospedagem.
 - Política exata de retenção para processamento no servidor.
 - Presença ou ausência de contas no primeiro lançamento.
+
+| 2026-07-23 | Adotar arquitetura híbrida para YouTube → texto, com legendas prioritárias, reconhecimento de áudio como fallback e descarte após entrega. | aceita | A conversão depende de acesso externo e processamento pesado; as conversões de arquivo existentes permanecem locais e a interface informa o modo antes da ação. |
