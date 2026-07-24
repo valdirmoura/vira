@@ -1,5 +1,3 @@
-name: vira
-
 services:
   vira:
     build:
@@ -24,7 +22,7 @@ services:
       VIRA_WHISPER_MODEL: small
       HF_HOME: /models
     mem_limit: 3g
-    cpus: 1.5
+    cpus: 2
     tmpfs:
       - /tmp:size=512m,mode=1777
     volumes:
