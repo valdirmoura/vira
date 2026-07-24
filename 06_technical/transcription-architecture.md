@@ -46,7 +46,3 @@ O primeiro fluxo de mídia do Vira aceita uma URL pública do YouTube e devolve 
 - Produção: `npm run build`
 - Containers: `docker compose -f infra/vps/compose.yml config`
 
-
-## Verificação integrada local
-
-Em 23/07/2026, as duas imagens foram construídas e o stack foi validado via proxy Nginx. Um vídeo público com legenda produziu 60 segmentos pelo método caption; uma segunda consulta ao mesmo trabalho retornou 404, confirmando o descarte após a entrega. Imagens observadas: frontend 74 MB e API 1,46 GB, antes do download do modelo small.
