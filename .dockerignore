@@ -1,9 +1,0 @@
-.git
-.codex
-.agents
-node_modules
-coverage
-*.log
-04_requirements
-05_design
-

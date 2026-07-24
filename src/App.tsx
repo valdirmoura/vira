@@ -31,7 +31,7 @@ function Footer() {
     <footer>
       <span>Vira · Versão beta · © 2026 · feito por <a href="https://anmaru.com/" target="_blank" rel="noreferrer">anmarū</a></span>
       <span aria-hidden="true">|</span>
-      <span>Privacidade informada em cada conversão</span>
+      <span>Conversão local</span>
     </footer>
   )
 }
@@ -55,7 +55,7 @@ function App() {
       ) : (
         <main id="top">
           <section className="hero-copy" aria-labelledby="page-title">
-            <p className="eyebrow">CONVERSÃO LOCAL QUANDO POSSÍVEL · SERVIDOR QUANDO NECESSÁRIO</p>
+            <p className="eyebrow">SEUS ARQUIVOS NÃO SAEM DO NAVEGADOR</p>
             <h1 id="page-title">Seus dados, no formato que você precisa.</h1>
             <p className="lede">Transforme um arquivo que você já possui em um formato realmente útil — sem assinatura extra e sem precisar programar.</p>
           </section>

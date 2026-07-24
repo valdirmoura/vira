@@ -11,10 +11,9 @@ import {
   unflattenJson,
 } from './lib/structured'
 import { markdownToHtml, markdownToText } from './lib/text'
-import { TranscriptionPanel } from './TranscriptionPanel'
 
-type SourceFormat = 'JSON' | 'CSV' | 'Markdown' | 'Texto' | 'PNG' | 'JPEG' | 'WebP' | 'Vídeo do YouTube'
-type ToolKind = 'text' | 'image' | 'media'
+type SourceFormat = 'JSON' | 'CSV' | 'Markdown' | 'Texto' | 'PNG' | 'JPEG' | 'WebP'
+type ToolKind = 'text' | 'image'
 type Tool = { id: string; source: SourceFormat; target: string; extension: string; kind: ToolKind; run?: (input: string) => string; imageType?: string }
 
 const sampleJson = JSON.stringify({ project: 'Vira', active: true, records: [{ name: 'Planejar migração', done: false }] }, null, 2)
@@ -40,14 +39,12 @@ const tools: Tool[] = [
   { id: 'png-webp', source: 'PNG', target: 'WebP', extension: 'webp', kind: 'image', imageType: 'image/webp' },
   { id: 'jpeg-png', source: 'JPEG', target: 'PNG', extension: 'png', kind: 'image', imageType: 'image/png' },
   { id: 'webp-png', source: 'WebP', target: 'PNG', extension: 'png', kind: 'image', imageType: 'image/png' },
-  { id: 'youtube-transcript', source: 'Vídeo do YouTube', target: 'Texto / transcrição', extension: 'txt', kind: 'media' },
 ]
 
 function sampleFor(source: SourceFormat) {
   if (source === 'CSV') return sampleCsv
   if (source === 'Markdown') return sampleMarkdown
   if (source === 'Texto') return sampleText
-  if (source === 'Vídeo do YouTube') return ''
   return sampleJson
 }
 
@@ -97,7 +94,6 @@ export function UnifiedConverter() {
   const availableTargets = tools.filter((item) => item.source === tool.source)
   const reverseTool = tools.find((item) => item.source === tool.target && item.target === tool.source)
   const imageMode = tool.kind === 'image'
-  const mediaMode = tool.kind === 'media'
   const imagePreview = useMemo(() => imageOutput ? URL.createObjectURL(imageOutput) : '', [imageOutput])
 
   useEffect(() => () => { if (imagePreview) URL.revokeObjectURL(imagePreview) }, [imagePreview])
@@ -166,24 +162,24 @@ export function UnifiedConverter() {
     <section className="converter unified-converter" aria-labelledby="converter-title">
       <div className="converter-heading">
         <div>
-          <p className="step">CONVERSÃO DE DADOS E MÍDIA</p>
+          <p className="step">CONVERSÃO DE ARQUIVOS</p>
           <h2 id="converter-title"><span>{tool.source}</span><button className="direction-toggle" type="button" onClick={() => reverseTool && selectTool(reverseTool.id)} disabled={!reverseTool} aria-label={reverseTool ? `Inverter direção: converter ${tool.target} para ${tool.source}` : 'Esta conversão não possui direção inversa'} title={reverseTool ? 'Inverter direção da conversão' : 'Esta conversão não possui direção inversa'}><span aria-hidden="true">→</span></button><span>{tool.target}</span></h2>
         </div>
-        <p className="converter-note">{mediaMode ? 'Esta operação usa o servidor e apaga o conteúdo temporário ao concluir.' : 'Conversão local: o arquivo não sai do seu navegador.'}</p>
+        <p className="converter-note">Escolha o caminho, cole o conteúdo ou carregue um arquivo. Tudo acontece no seu navegador.</p>
       </div>
       <div className="conversion-selectors" aria-label="Escolha da conversão">
-        <label>Origem<select value={tool.source} onChange={(event) => changeSource(event.target.value as SourceFormat)}>{(['JSON', 'CSV', 'Markdown', 'Texto', 'PNG', 'JPEG', 'WebP', 'Vídeo do YouTube'] as SourceFormat[]).map((source) => <option key={source} value={source}>{source}</option>)}</select></label>
+        <label>Origem<select value={tool.source} onChange={(event) => changeSource(event.target.value as SourceFormat)}>{(['JSON', 'CSV', 'Markdown', 'Texto', 'PNG', 'JPEG', 'WebP'] as SourceFormat[]).map((source) => <option key={source} value={source}>{source}</option>)}</select></label>
         <span aria-hidden="true">→</span>
         <label>Destino ou operação<select value={tool.id} onChange={(event) => selectTool(event.target.value)}>{availableTargets.map((item) => <option key={item.id} value={item.id}>{item.target}</option>)}</select></label>
       </div>
-      {mediaMode ? <TranscriptionPanel /> : <div className="unified-workbench">
+      <div className="unified-workbench">
         <div className="unified-input">
           <div className="input-heading"><div><p className="result-kicker">ENTRADA · {tool.source}</p><p>{file?.name || (imageMode ? `Carregue uma imagem ${tool.source}.` : `Cole um conteúdo ${tool.source} ou carregue um arquivo.`)}</p></div><input ref={inputRef} className="visually-hidden" type="file" accept={acceptedFiles(tool.source)} onChange={(event) => void loadFile(event.target.files?.[0])} /><button className="secondary-button" type="button" onClick={() => inputRef.current?.click()}>Carregar arquivo</button></div>
           {imageMode ? <div className="image-drop-hint"><span className="file-glyph" aria-hidden="true">▧</span><strong>{file ? file.name : `Imagem ${tool.source} necessária`}</strong><p>As imagens são convertidas no próprio navegador.</p></div> : <textarea value={input} onChange={(event) => { setInput(event.target.value); setFile(null); clearResult() }} aria-label={`Conteúdo ${tool.source}`} spellCheck="false" />}
           <div className="workbench-actions">{!imageMode && <button className="text-button" type="button" onClick={() => { setInput(sampleFor(tool.source)); setFile(null); clearResult() }}>Usar exemplo</button>}<button className="primary-button" type="button" onClick={() => void convert()}>Converter para {tool.target}</button></div>
         </div>
         <div className="structured-output unified-output" aria-live="polite"><p className="result-kicker">RESULTADO · {tool.target}</p>{imageOutput ? <img className="image-result" src={imagePreview} alt={`Prévia convertida em ${tool.target}`} /> : output ? <pre>{output}</pre> : <p>O resultado da conversão aparece aqui.</p>}{hasResult && <button className="download-button" type="button" onClick={download}>Baixar {tool.extension.toUpperCase()} <span aria-hidden="true">↓</span></button>}{error && <p className="structured-error" role="alert">{error}</p>}</div>
-      </div>}
+      </div>
     </section>
   )
 }
